@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kapsülersoy | Hızlı Çizgi İzleyen Robot</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS AYARLARI */
+        :root {
+            --bg-color: #0b0c10;
+            --surface-color: #1f2833;
+            --primary-glow: #66fcf1;
+            --secondary-glow: #45a29e;
+            --text-light: #c5c6c7;
+            --text-white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--text-white);
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(11, 12, 16, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(102, 252, 241, 0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary-glow);
+            text-shadow: 0 0 10px var(--primary-glow);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-white);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-glow);
+            text-shadow: 0 0 8px var(--primary-glow);
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle at center, #1f2833 0%, #0b0c10 70%);
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 900;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+            color: transparent;
+            -webkit-text-stroke: 2px var(--primary-glow);
+            position: relative;
+            animation: pulse-glow 2s infinite alternate;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        /* Çizgi İzleme Animasyonu */
+        .track-container {
+            width: 80%;
+            max-width: 800px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            position: relative;
+            margin-top: 50px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .track-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 150px;
+            background: var(--primary-glow);
+            box-shadow: 0 0 20px var(--primary-glow);
+            animation: followLine 3s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+        }
+
+        @keyframes followLine {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(650px); }
+        }
+
+        @keyframes pulse-glow {
+            from { text-shadow: 0 0 10px var(--primary-glow), 0 0 20px var(--primary-glow); }
+            to { text-shadow: 0 0 20px var(--primary-glow), 0 0 30px var(--primary-glow), 0 0 40px var(--primary-glow); }
+        }
+
+        /* Özellikler Section */
+        #features {
+            padding: 100px 50px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: var(--primary-glow);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--surface-color);
+            padding: 40px 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(102, 252, 241, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(102, 252, 241, 0.2);
+            border-color: var(--primary-glow);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-glow);
+            margin-bottom: 20px;
+        }
+
+        /* Takım Section */
+        #team {
+            padding: 100px 50px;
+            background-color: #12151c;
+            text-align: center;
+        }
+
+        .team-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .team-member {
+            background: linear-gradient(145deg, #1f2833, #151b22);
+            padding: 40px;
+            border-radius: 20px;
+            width: 280px;
+            border-top: 3px solid var(--primary-glow);
+            transition: all 0.4s ease;
+        }
+
+        .team-member:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(102, 252, 241, 0.1);
+            color: var(--primary-glow);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .member-name {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: var(--surface-color);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Scroll Animasyon Sınıfları */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobil Uyum */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3rem; }
+            .nav-links { display: none; } /* Basitlik için mobilde menüyü gizliyoruz */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">KAPSÜLERSOY</div>
+        <ul class="nav-links">
+            <li><a href="#hero">Ana Sayfa</a></li>
+            <li><a href="#features">Teknoloji</a></li>
+            <li><a href="#team">Takım</a></li>
+        </ul>
+    </nav>
+
+    <header id="hero">
+        <h1 class="hero-title">KAPSÜLERSOY</h1>
+        <p class="hero-subtitle">Maksimum ivme, kusursuz otonom kontrol. Hızlı çizgi izleyen kategorisinde pistin tozunu attırmak için tasarlandı.</p>
+        
+        <div class="track-container">
+            <div class="track-line"></div>
+        </div>
+    </header>
+
+    <section id="features">
+        <h2 class="section-title reveal">Sistem Mimarisi</h2>
+        <div class="feature-grid">
+            <div class="feature-card reveal">
+                <div class="feature-icon">⚡</div>
+                <h3>Dinamik Hız</h3>
+                <p>Yüksek devirli motorlar ve aerodinamik şasi tasarımı ile düz yollarda maksimum hıza, virajlarda ise stabiliteye ulaşır.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">🎯</div>
+                <h3>QTR Sensör Dizilimi</h3>
+                <p>Yüksek çözünürlüklü QTR sensör dizilimi sayesinde zemindeki çizgi kontrastını milisaniyeler içinde okuyup analiz eder.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon">🧠</div>
+                <h3>Gelişmiş PID Algoritması</h3>
+                <p>Matematiksel kesinlik. Hata payını sıfıra indiren özel PID optimizasyonu ile çizgiden kopmadan pürüzsüz dönüşler sağlar.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="team">
+        <h2 class="section-title reveal">Geliştirici Ekip</h2>
+        <div class="team-grid">
+            <div class="team-member reveal">
+                <div class="role-badge">Danışman</div>
+                <h3 class="member-name">Muzaffer Pasinlioğlu</h3>
+                <p>Proje yönetimi ve stratejik mühendislik desteği.</p>
+            </div>
+            
+            <div class="team-member reveal" style="border-color: #fff;">
+                <div class="role-badge" style="color: #fff; background: rgba(255, 255, 255, 0.212);">Kaptan</div>
+                <h3 class="member-name">Emir</h3>
+                <p>Yazılım algoritması, otonom sürüş mantığı ve takım koordinasyonu.</p>
+            </div>
+
+            <div class="team-member reveal">
+                <div class="role-badge">Üye</div>
+                <h3 class="member-name">Salih</h3>
+                <p>Donanım entegrasyonu, devre tasarımı ve mekanik optimizasyon.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Kapsülersoy Robotik Takımı. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script>
+        // Sayfa kaydırıldıkça elemanların animasyonlu şekilde belirmesi (Scroll Reveal)
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100; // Elemanın görünmesi için gereken piksel mesafesi
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        
+        reveal();
+    </script>
+
+</body>
+</html>
